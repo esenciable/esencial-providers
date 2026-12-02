@@ -1,7 +1,7 @@
 {
   "id": "com.esencialplay.providers",
   "name": "Esencial Providers",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "Catálogo Latino scraper-based: Magis VOD, HackStore, Cinemitas, SeriesMetro y Embed69. Resolución en el dispositivo.",
   "scrapers": [
     {
@@ -52,13 +52,13 @@
       "id": "cinemitas",
       "name": "Cinemitas",
       "description": "Películas y series de Cinemitas (DooPlay + admin-ajax).",
-      "version": "4.0.1",
+      "version": "5.1.0",
       "author": "esencialplay",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "dist/cinemitas-v4.js",
+      "filename": "dist/cinemitas-v5.js",
       "enabled": true,
       "contentLanguage": [
         "es"
@@ -96,14 +96,14 @@
     {
       "id": "embed69",
       "name": "Embed69",
-      "description": "Películas y series de Embed69 (por IMDB id, PoW + AES). Servidores Latino.",
-      "version": "4.0.0",
+      "description": "Películas y series de Embed69 (por IMDB id, clave SHA-256 + AES-CBC). Servidores Latino.",
+      "version": "5.1.0",
       "author": "esencialplay",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "dist/embed69-v4.js",
+      "filename": "dist/embed69-v5.js",
       "enabled": true,
       "contentLanguage": [
         "es"

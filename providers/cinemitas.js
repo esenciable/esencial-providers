@@ -6,7 +6,7 @@
 
 const { fetchText, fetchJson } = require('../lib/http.js');
 const { buildSlug } = require('../lib/titles.js');
-const { resolveEmbed, serverLabelFor, DESKTOP_UA } = require('../lib/resolvers.js');
+const { resolveEmbed, serverLabelFor, isBlockedEmbedHost, DESKTOP_UA } = require('../lib/resolvers.js');
 
 const BASE_URL = 'https://cinemitas.org';
 const AJAX_URL = BASE_URL + '/wp-admin/admin-ajax.php';
@@ -119,6 +119,9 @@ async function resolveOne(option, pageUrl, fetcher) {
   if (json === null || json.embed_url === undefined) return null;
   const embedUrl = extractEmbedUrl(json.embed_url);
   if (embedUrl === null || !/^https?:\/\//.test(embedUrl)) return null;
+  // waaw.to está gateado con captcha server-side: nunca resuelve y gasta un request por título,
+  // así que sale del listado de embeds ANTES del resolver (S8, decisión del dueño 2026-12-02).
+  if (isBlockedEmbedHost(embedUrl)) return null;
   const resolved = await resolveEmbed(embedUrl, fetcher).catch(() => null);
   if (resolved === null) return null;
   const quality = resolved.quality === 'Unknown' ? 'HD' : resolved.quality;
